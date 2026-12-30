@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>عيادتي - دليلك الطبي والخدمي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d8a91;
+      --primary-dark: #0a4f8a;
+      --primary-navy: #0c2b66;
+      --accent: #14b8a6;
+      --waze: #33ccff;
+      --waze-dark: #0ea5e9;
+      --bg: #f3f7f9;
+      --card: #ffffff;
+      --text: #0f2530;
+      --muted: #64748b;
+      --border: #e2ebef;
+      --orange: #f97316;
+      --shadow: 0 4px 16px rgba(12, 43, 102, 0.06);
+      --shadow-lg: 0 10px 28px rgba(10, 79, 138, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #e9eff2;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .top-header {
+      background: var(--card);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(13, 138, 145, 0.28);
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #14b8a6 0%, #0d7ea8 55%, #0c2b66 100%);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      line-height: 1.2;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-navy);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+      background: #f1f5f9;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 1.5px solid #fff;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #14b8a6 0%, #0d7ea8 55%, #0c2b66 100%);
+      border-radius: 22px;
+      padding: 24px 20px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .hero-banner::before,
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-banner::before {
+      width: 170px;
+      height: 170px;
+      top: -50px;
+      left: -40px;
+    }
+
+    .hero-banner::after {
+      width: 130px;
+      height: 130px;
+      bottom: -45px;
+      right: -30px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-navy);
+    }
+
+    /* 2x3 Quick Services Grid (6 buttons) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card:active {
+      transform: scale(0.95);
+      border-color: var(--primary);
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .service-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-navy);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Facebook-style Feed Cards (Ads & Offers) */
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fb-post {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .fb-post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 8px;
+    }
+
+    .fb-post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fb-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e6f5f6;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .fb-author-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      line-height: 1.3;
+    }
+
+    .fb-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .fb-badge {
+      background: rgba(13, 138, 145, 0.12);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .fb-badge.offer {
+      background: rgba(249, 115, 22, 0.12);
+      color: #c2410c;
+    }
+
+    .fb-post-body {
+      padding: 0 14px 12px;
+    }
+
+    .fb-post-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 4px;
+    }
+
+    .fb-post-text {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .fb-post-image {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+      background: #eef2f5;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fb-post-footer {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #fafcfd;
+    }
+
+    .fb-action-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fb-wa-btn {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    /* Lists & Cards */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .gov-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-navy);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .gov-btn.selected,
+    .gov-btn:active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .search-input, .form-input, .form-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      outline: none;
+      color: var(--text);
+    }
+
+    .search-input:focus, .form-input:focus, .form-select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .doctor-card, .place-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .doc-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #e6f5f6;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .doc-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-navy);
+    }
+
+    .doc-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .place-address {
+      font-size: 12.5px;
+      color: var(--text);
+      background: #f8fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .doc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-call, .btn-wa, .btn-waze {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-call {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-waze {
+      background: var(--waze-dark);
+      color: #fff;
+      width: 100%;
+    }
+
+    /* Modern Profile Card */
+    .profile-hero {
+      background: linear-gradient(145deg, #0d8a91 0%, #0a4f8a 58%, #0c2b66 100%);
+      border-radius: 26px;
+      padding: 26px 18px 22px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(12, 43, 102, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-hero::before,
+    .profile-hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .profile-hero::before {
+      width: 150px;
+      height: 150px;
+      top: -50px;
+      right: -35px;
+    }
+
+    .profile-hero::after {
+      width: 120px;
+      height: 120px;
+      bottom: -45px;
+      left: -30px;
+    }
+
+    .profile-avatar-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 12px;
+      z-index: 1;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 3.5px solid rgba(255,255,255,0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .profile-avatar:active {
+      transform: scale(0.95);
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-edit-btn {
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary-navy);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .avatar-edit-btn:active {
+      transform: scale(0.9);
+    }
+
+    .avatar-remove-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ef4444;
+      color: #fff;
+      border: 2px solid #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    .avatar-remove-btn.visible {
+      display: flex;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+      letter-spacing: -0.2px;
+    }
+
+    .profile-sub {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.88);
+      margin-top: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .photo-hint-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+    }
+
+    .photo-hint-btn:active {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .profile-form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 24px rgba(12, 43, 102, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .profile-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 6px;
+    }
+
+    .input-group .form-input,
+    .input-group .form-select {
+      margin-bottom: 0;
+      background: #f8fbfc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .input-group .form-input:focus,
+    .input-group .form-select:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(13, 138, 145, 0.12);
+    }
+
+    .header-profile-btn {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .header-profile-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .notif-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .notif-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-navy);
+    }
+
+    .notif-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 70px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 72px 1fr 1fr;
+      align-items: center;
+      padding: 0 6px;
+      z-index: 60;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-fab-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 100%;
+    }
+
+    .nav-fab {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #14b8a6, #0a4f8a);
+      color: #ffffff;
+      border: 4px solid var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -18px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(13, 138, 145, 0.35);
+    }
+
+    .nav-fab:active {
+      transform: scale(0.94);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-navy);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Location App Chooser Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 43, 102, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chooser-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chooser-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary-navy);
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .chooser-btn:hover {
+      border-color: var(--primary);
+      background: #eef8f8;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary-navy);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .social-btn {
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .social-btn.full { grid-column: span 2; }
+    .btn-company-call { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+    .btn-fb { background: #1877f2; }
+    .btn-whatsapp { background: #16a34a; }
+    .btn-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    .btn-tg { background: #0088cc; }
+
+
+    .doc-photo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #e6f5f6;
+    }
+
+    .platform-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .platform-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+
+    .nearest-filter-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary-navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .dist-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(13, 138, 145, 0.12);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+
+    .sync-bar-wrap {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(155deg, #06183d 0%, #0c2b66 48%, #0a4f8a 82%, #0d8a91 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      overflow: hidden;
+    }
+
+    .sync-bar-wrap::before,
+    .sync-bar-wrap::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(20, 184, 166, 0) 70%);
+      pointer-events: none;
+    }
+
+    .sync-bar-wrap::before {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      right: -80px;
+      animation: syncFloat 6s ease-in-out infinite alternate;
+    }
+
+    .sync-bar-wrap::after {
+      width: 280px;
+      height: 280px;
+      bottom: -80px;
+      left: -70px;
+      animation: syncFloat 7s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes syncFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(14px, -18px) scale(1.08); }
+    }
+
+    .sync-bar-wrap.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sync-card {
+      width: 100%;
+      max-width: 350px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 32px 24px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .sync-logo-ring {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #14b8a6 0%, #0d7ea8 58%, #0c2b66 100%);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(20, 184, 166, 0.35);
+      animation: syncPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes syncPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 12px 28px rgba(20, 184, 166, 0.32); }
+      50% { transform: scale(1.05); box-shadow: 0 16px 36px rgba(20, 184, 166, 0.52); }
+    }
+
+    .sync-brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .sync-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #99f6e4;
+      margin-bottom: 4px;
+    }
+
+    .sync-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 18px;
+      min-height: 18px;
+    }
+
+    .sync-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .sync-percent {
+      color: #5eead4;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    .sync-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+    }
+
+    .sync-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #5eead4 0%, #14b8a6 55%, #38bdf8 100%);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 14px rgba(94, 234, 212, 0.65);
+    }
+
+    .sync-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-100%);
+      animation: syncShimmer 1.3s infinite;
+    }
+
+    @keyframes syncShimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    .sync-footer-badge {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .version-card {
+      background: linear-gradient(135deg, #0c2b66 0%, #0a4f8a 60%, #0d8a91 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .version-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 2px;
+    }
+
+    .version-number {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #5eead4;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .version-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .version-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo" aria-label="شعار عيادتي">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.6"/>
+            <path d="M12 6.2v5.6M9.2 9h5.6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-title">عيادتي</div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn header-profile-btn" id="headerProfileBtn" onclick="switchView('profile')" title="الملف الشخصي">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="view active">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          منصتك الموثوقة
+        </div>
+        <h1 class="hero-title">الأطباء والخدمات بمكان واحد</h1>
+        <p class="hero-subtitle">تصفح المستشفيات والصيدليات وتابع الإعلانات والعروض الطبية في محافظتك بسهولة</p>
+      </section>
+
+      <!-- Quick Services (6 Buttons: 2x3) -->
+      <div class="section-header">
+        <h2 class="section-title">خدمات سريعة</h2>
+      </div>
+
+      <section class="services-grid">
+        <button class="service-card" onclick="openSocialModal()">
+          <span class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </span>
+          <span class="service-label">المنصات</span>
+        </button>
+
+        <button class="service-card" onclick="switchView('ads')">
+          <span class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </span>
+          <span class="service-label">الإعلانات</span>
+        </button>
+
+        <button class="service-card" onclick="switchView('hospitals')">
+          <span class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+          </span>
+          <span class="service-label">المستشفيات</span>
+        </button>
+
+        <button class="service-card" onclick="switchView('pharmacies')">
+          <span class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          </span>
+          <span class="service-label">الصيدليات</span>
+        </button>
+
+        <button class="service-card" onclick="switchView('offers')">
+          <span class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+          <span class="service-label">العروض</span>
+        </button>
+
+        <a class="service-card" id="homeContactCallBtn" href="tel:07800000000" style="text-decoration:none;">
+          <span class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="service-label">تواصل معنا</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- ADS VIEW (Read-only, controlled by admin app) -->
+    <section id="view-ads" class="view">
+      <div class="section-header">
+        <h2 class="section-title">الإعلانات</h2>
+      </div>
+      <div id="adsFeed" class="feed-list"></div>
+    </section>
+
+    <!-- OFFERS VIEW (Read-only, controlled by admin app) -->
+    <section id="view-offers" class="view">
+      <div class="section-header">
+        <h2 class="section-title">العروض</h2>
+      </div>
+      <div id="offersFeed" class="feed-list"></div>
+    </section>
+
+    <!-- HOSPITALS VIEW (Read-only, controlled by admin app) -->
+    <section id="view-hospitals" class="view">
+      <div class="section-header">
+        <h2 class="section-title">المستشفيات</h2>
+      </div>
+      <input type="text" class="search-input" id="hospitalSearch" placeholder="ابحث باسم المستشفى أو المحافظة أو العنوان..." oninput="renderHospitals()" />
+      <div id="hospitalsList"></div>
+    </section>
+
+    <!-- PHARMACIES VIEW (Read-only, controlled by admin app) -->
+    <section id="view-pharmacies" class="view">
+      <div class="section-header">
+        <h2 class="section-title">الصيدليات</h2>
+      </div>
+      <input type="text" class="search-input" id="pharmacySearch" placeholder="ابحث باسم الصيدلية أو المحافظة أو العنوان..." oninput="renderPharmacies()" />
+      <div id="pharmaciesList"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div class="section-header">
+        <h2 class="section-title">الملف الشخصي</h2>
+      </div>
+
+      <div class="profile-hero">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatarBox" onclick="triggerPhotoUpload()" title="تغيير الصورة الشخصية">
+            <span id="profileAvatarFallback">👤</span>
+            <img id="profileAvatarImg" src="" alt="صورة المستخدم" style="display:none;" />
+          </div>
+          <button type="button" class="avatar-edit-btn" onclick="triggerPhotoUpload()" title="اختيار صورة">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <button type="button" class="avatar-remove-btn" id="avatarRemoveBtn" onclick="removeProfilePhoto()" title="حذف الصورة">×</button>
+        </div>
+
+        <input type="file" id="profPhotoInput" accept="image/*" style="display:none;" onchange="handleProfilePhotoChange(event)" />
+
+        <div class="profile-name" id="profileDisplayName">مستخدم عيادتي</div>
+        <div class="profile-sub" id="profileDisplaySub">قم بتحديث بياناتك الشخصية</div>
+
+        <div class="profile-badges">
+          <span class="profile-pill" id="profileRolePill">💼 مستخدم</span>
+          <span class="profile-pill" id="profileGovPill">📍 الديوانية</span>
+        </div>
+
+        <button type="button" class="photo-hint-btn" onclick="triggerPhotoUpload()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          تغيير الصورة الشخصية
+        </button>
+      </div>
+
+      <div class="profile-form-card">
+        <div class="profile-card-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary);">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          المعلومات الأساسية
+        </div>
+
+        <div class="input-group">
+          <label class="form-label" for="profName">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            الاسم الكامل
+          </label>
+          <input type="text" id="profName" class="form-input" placeholder="أدخل اسمك الكامل" />
+        </div>
+
+        <div class="input-group">
+          <label class="form-label" for="profPhone">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            رقم الهاتف
+          </label>
+          <input type="tel" id="profPhone" class="form-input" placeholder="07XXXXXXXXX" />
+        </div>
+
+        <div class="input-group">
+          <label class="form-label" for="profGov">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            المحافظة
+          </label>
+          <select id="profGov" class="form-select"></select>
+        </div>
+
+        <div class="input-group">
+          <label class="form-label" for="profRole">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            الصفة
+          </label>
+          <select id="profRole" class="form-select" onchange="toggleCustomRole()">
+            <option value="مستخدم">مستخدم</option>
+            <option value="طبيب">طبيب</option>
+            <option value="صيدلي">صيدلي</option>
+            <option value="مختبر / مركز طبي">مختبر / مركز طبي</option>
+            <option value="أخرى">أخرى (تحديد يدوي)</option>
+          </select>
+        </div>
+
+        <div class="input-group" id="customRoleWrap" style="display:none;">
+          <input type="text" id="profCustomRole" class="form-input" placeholder="اكتب الصفة يدوياً" />
+        </div>
+
+        <button class="btn-primary" style="margin-top:6px; padding:13px 16px; border-radius:14px;" onclick="saveProfile()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          حفظ الملف الشخصي
+        </button>
+      </div>
+    </section>
+
+    <!-- GOVERNORATES VIEW -->
+    <section id="view-governorates" class="view">
+      <div class="section-header">
+        <h2 class="section-title">اختر المحافظة</h2>
+      </div>
+      <div class="gov-grid" id="govGrid"></div>
+    </section>
+
+    <!-- NEAREST VIEW (GPS based on hospitals & pharmacies locations) -->
+    <section id="view-nearest" class="view">
+      <div class="section-header">
+        <h2 class="section-title">الأقرب إليك</h2>
+        <button class="btn-outline" style="width:auto; padding:6px 12px; font-size:12px;" onclick="locateNearest(true)">تحديث موقعي</button>
+      </div>
+      <div class="nearest-filter-row">
+        <button class="filter-pill active" id="filterAll" onclick="setNearestFilter('all')">الكل</button>
+        <button class="filter-pill" id="filterHospital" onclick="setNearestFilter('hospital')">المستشفيات</button>
+        <button class="filter-pill" id="filterPharmacy" onclick="setNearestFilter('pharmacy')">الصيدليات</button>
+      </div>
+      <div id="nearestStatus" class="info-card"><p>جاري طلب صلاحية الموقع وتحديد أقرب صيدلية أو مستشفى...</p></div>
+      <div id="nearestList"></div>
+    </section>
+
+    <!-- DOCTORS VIEW -->
+    <section id="view-doctors" class="view">
+      <div class="section-header">
+        <h2 class="section-title" id="doctorsTitle">دليل الأطباء</h2>
+      </div>
+      <input type="text" class="search-input" id="docSearch" placeholder="ابحث باسم الطبيب أو الاختصاص..." oninput="renderDoctors()" />
+      <div id="doctorsList"></div>
+    </section>
+
+    <!-- NOTIFICATIONS VIEW -->
+    <section id="view-notifications" class="view">
+      <div class="section-header">
+        <h2 class="section-title">الإشعارات</h2>
+      </div>
+      <div class="notif-item">
+        <div class="notif-title">تم إضافة أطباء جدد في محافظة الديوانية</div>
+        <div class="notif-time">منذ ساعة واحدة</div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-title">عرض جديد من مختبر النخبة التخصصي</div>
+        <div class="notif-time">اليوم - 4:00 م</div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-title">تحديث قاعدة البيانات الطبية يعمل تلقائياً</div>
+        <div class="notif-time">أمس</div>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="view">
+      <div class="section-header">
+        <h2 class="section-title">عن التطبيق</h2>
+      </div>
+      <div class="version-card">
+        <div>
+          <div class="version-label">إصدار التطبيق والتحديث</div>
+          <div class="version-number" id="aboutVersionNumber">v5.9.5</div>
+          <div class="version-sub" id="aboutLastSync">آخر مزامنة: بانتظار التحديث من الإدارة</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+          <div class="version-pill" id="aboutUpdateStatus">محدّث</div>
+          <button type="button" id="silentSyncBtn" onclick="window.silentSyncNow && window.silentSyncNow()" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.32);color:#fff;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;">مزامنة الآن</button>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>ما هو تطبيق عيادتي؟</h3>
+        <p>منصة عراقية شاملة تهدف إلى تسهيل الوصول إلى الأطباء والمستشفيات والصيدليات في 15 محافظة عراقية، مع متابعة الإعلانات والعروض الطبية بشكل منظم ومباشر.</p>
+      </div>
+      <div class="info-card">
+        <h3>مميزات التطبيق</h3>
+        <p>
+          • دليل أطباء حسب المحافظة والاختصاص مع اتصال مباشر وواتساب.<br/>
+          • دليل مستشفيات وصيدليات مع إمكانية اختيار تطبيق الخرائط (Waze أو خرائط Google).<br/>
+          • قسم إعلانات بنمط المنشورات مع الصور والتفاصيل.<br/>
+          • قسم عروض طبية وخدمية محدث.<br/>
+          • زر «المنصات» للوصول السريع إلى حسابات التطبيق.<br/>
+          • زر «تواصل معنا» للاتصال المباشر برقم الشركة.
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home" onclick="switchView('home')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>الرئيسية</span>
+      </button>
+
+      <button class="nav-item" data-view="governorates" onclick="switchView('governorates')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>الخدمات</span>
+      </button>
+
+      <div class="nav-fab-wrap">
+        <button class="nav-fab" onclick="openNearestView()" title="الأقرب إليك">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="nav-item" data-view="notifications" onclick="switchView('notifications')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>الإشعارات</span>
+      </button>
+
+      <button class="nav-item" data-view="about" onclick="switchView('about')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <span>عن التطبيق</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Location App Chooser Modal -->
+  <div id="locationModal" class="modal-backdrop" onclick="if(event.target===this) closeLocationModal()">
+    <div class="modal-card">
+      <div class="modal-title" id="locModalTitle">الموقع</div>
+      <div class="modal-sub" id="locModalSub">اختر البرنامج الذي تفضله لفتح الموقع</div>
+      <div class="chooser-list" id="locChooserList"></div>
+      <button class="btn-outline" onclick="closeLocationModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- Social Platforms Modal -->
+  <div id="socialModal" class="modal-backdrop" onclick="if(event.target===this) closeSocialModal()">
+    <div class="modal-card" style="max-height:85vh; overflow-y:auto;">
+      <div class="modal-title">المنصات</div>
+      <div class="modal-sub">حسابات عيادتي الرسمية</div>
+      <div id="platformsList"></div>
+      <button class="btn-outline" onclick="closeSocialModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- First-launch / Update Cache Sync Overlay -->
+  <div id="syncOverlay" class="sync-bar-wrap show">
+    <div class="sync-card">
+      <div class="sync-logo-ring" aria-label="شعار عيادتي">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M12 6.2v5.6M9.2 9h5.6" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sync-brand">عيادتي</div>
+      <div class="sync-title" id="syncTitle">جاري تجهيز التطبيق...</div>
+      <div class="sync-sub" id="syncSub">يتم تحميل ملفات الدليل والتحديثات من الإدارة</div>
+      <div class="sync-meta-row">
+        <span id="syncStageLabel">بدء الاتصال...</span>
+        <span class="sync-percent" id="syncPercent">0%</span>
+      </div>
+      <div class="sync-track"><div class="sync-fill" id="syncFill"></div></div>
+      <div class="sync-footer-badge">
+        <span>إصدار التطبيق:</span>
+        <span id="syncVersionBadge" style="direction:ltr;">v5.9.5</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const governorates = [
+      'بغداد', 'البصرة', 'الديوانية', 'النجف', 'كربلاء',
+      'بابل', 'واسط', 'ذي قار', 'ميسان', 'المثنى',
+      'ديالى', 'الأنبار', 'صلاح الدين', 'كركوك', 'نينوى'
+    ];
+
+    let doctors = [
+      { name: 'د. أحمد الموسوي', spec: 'باطنية وقلبية', gov: 'الديوانية', hours: '4:00 م - 8:00 م', phone: '07800000001', photo: '' },
+      { name: 'د. سارة العلي', spec: 'نسائية وتوليد', gov: 'الديوانية', hours: '4:00 م - 9:00 م', phone: '07800000002', photo: '' },
+      { name: 'د. علي حسين', spec: 'أطفال وحديثي الولادة', gov: 'النجف', hours: '4:00 م - 8:30 م', phone: '07800000003', photo: '' },
+      { name: 'د. زينب كريم', spec: 'جلدية وتجميل', gov: 'بغداد', hours: '4:00 م - 9:00 م', phone: '07800000004', photo: '' }
+    ];
+
+    const defaultHospitals = [
+      { id: 1, name: 'مستشفى الديوانية التعليمي', gov: 'الديوانية', address: 'الديوانية - شارع المستشفى التعليمي، قرب تقاطع العروبة', location: '31.9922,44.9255' },
+      { id: 2, name: 'مستشفى الكفيل التخصصي', gov: 'كربلاء', address: 'كربلاء - حي الإصلاح، طريق النجف', location: '32.6027,44.0197' }
+    ];
+
+    const defaultPharmacies = [
+      { id: 1, name: 'صيدلية النور المركزية', gov: 'الديوانية', address: 'الديوانية - شارع الأطباء، مجاور مختبر النخبة', location: '31.9885,44.9280' },
+      { id: 2, name: 'صيدلية الشفاء الأهلية', gov: 'النجف', address: 'النجف - شارع الكوفة العام، قرب مجسر ثورة العشرين', location: '32.0259,44.3462' }
+    ];
+
+    const defaultAds = [
+      {
+        id: 1,
+        title: 'افتتاح مختبر النخبة التخصصي',
+        gov: 'الديوانية',
+        details: 'أحدث الأجهزة المختبرية وخصم 20% على الفحوصات الشاملة بمناسبة الافتتاح طيلة أيام الأسبوع. الدوام من 8 صباحاً حتى 10 مساءً.',
+        wa: '07800003001',
+        image: '',
+        time: 'منذ ساعتين'
+      }
+    ];
+
+    const defaultOffers = [
+      {
+        id: 1,
+        title: 'عرض الفحص والاستشارة المجانية',
+        gov: 'بغداد',
+        details: 'مركز الشفاء لطب الأسنان يقدم فحص واستشارة مجانية طيلة هذا الأسبوع مع خصم خاص على التبييض وتقويم الأسنان.',
+        wa: '07800004001',
+        time: 'اليوم'
+      },
+      {
+        id: 2,
+        title: 'تخفيض 15% على التحاليل الشاملة',
+        gov: 'النجف',
+        details: 'مجمع الرافدين الطبي التخصصي يقدم خصم 15% على باقة التحاليل الدورية في العيادات المسائية التي تبدأ الساعة 4 عصراً.',
+        wa: '07800004002',
+        time: 'أمس'
+      }
+    ];
+
+    // Ready to be populated/synced by the companion Admin app
+    let hospitals = JSON.parse(localStorage.getItem('eyadati_hospitals') || 'null') || defaultHospitals;
+    let pharmacies = JSON.parse(localStorage.getItem('eyadati_pharmacies') || 'null') || defaultPharmacies;
+    let ads = JSON.parse(localStorage.getItem('eyadati_ads') || 'null') || defaultAds;
+    let offers = JSON.parse(localStorage.getItem('eyadati_offers') || 'null') || defaultOffers;
+    let userProfile = JSON.parse(localStorage.getItem('eyadati_profile') || 'null') || {
+      name: '', phone: '', gov: 'الديوانية', role: 'مستخدم', customRole: '', photo: ''
+    };
+    let selectedGov = '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function buildWazeUrl(location, fallbackAddress) {
+      const val = (location || '').trim();
+      if (val.startsWith('http://') || val.startsWith('https://')) return val;
+      if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(val)) {
+        const coords = val.replace(/\s+/g, '');
+        return `https://waze.com/ul?ll=${encodeURIComponent(coords)}&navigate=yes`;
+      }
+      return `https://waze.com/ul?q=${encodeURIComponent(val || fallbackAddress || '')}&navigate=yes`;
+    }
+
+    function buildWaUrl(phone) {
+      const clean = (phone || '').replace(/\D/g, '').replace(/^0/, '');
+      return `https://wa.me/964${clean}`;
+    }
+
+    function populateGovSelects() {
+      const options = governorates.map(g => `<option value="${g}">${g}</option>`).join('');
+      const el = document.getElementById('profGov');
+      if (el) {
+        el.innerHTML = options;
+        el.value = userProfile.gov || 'الديوانية';
+      }
+    }
+
+    function toggleCustomRole() {
+      const role = document.getElementById('profRole').value;
+      const wrap = document.getElementById('customRoleWrap');
+      if (wrap) wrap.style.display = role === 'أخرى' ? 'block' : 'none';
+    }
+
+    function triggerPhotoUpload() {
+      const input = document.getElementById('profPhotoInput');
+      if (input) input.click();
+    }
+
+    function renderProfilePhoto() {
+      const img = document.getElementById('profileAvatarImg');
+      const fallback = document.getElementById('profileAvatarFallback');
+      const removeBtn = document.getElementById('avatarRemoveBtn');
+      const headerBtn = document.getElementById('headerProfileBtn');
+      const photo = userProfile && userProfile.photo ? userProfile.photo : '';
+
+      if (photo) {
+        if (img) { img.src = photo; img.style.display = 'block'; }
+        if (fallback) fallback.style.display = 'none';
+        if (removeBtn) removeBtn.classList.add('visible');
+        if (headerBtn) headerBtn.innerHTML = `<img src="${photo}" alt="الملف الشخصي" />`;
+      } else {
+        if (img) { img.src = ''; img.style.display = 'none'; }
+        if (fallback) fallback.style.display = 'inline';
+        if (removeBtn) removeBtn.classList.remove('visible');
+        if (headerBtn) {
+          headerBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+        }
+      }
+    }
+
+    function handleProfilePhotoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('يرجى اختيار ملف صورة صحيح');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const image = new Image();
+        image.onload = function() {
+          const maxSize = 360;
+          let width = image.width;
+          let height = image.height;
+          if (width > height && width > maxSize) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else if (height > maxSize) {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(image, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          userProfile.photo = dataUrl;
+          try {
+            localStorage.setItem('eyadati_profile', JSON.stringify(userProfile));
+          } catch (err) {
+            showToast('تعذر حفظ الصورة، حاول اختيار صورة أصغر');
+            return;
+          }
+          renderProfilePhoto();
+          showToast('تم تحديث الصورة الشخصية');
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function removeProfilePhoto() {
+      userProfile.photo = '';
+      localStorage.setItem('eyadati_profile', JSON.stringify(userProfile));
+      EyadatiDB.set('profile', userProfile);
+      renderProfilePhoto();
+      showToast('تم حذف الصورة الشخصية');
+    }
+
+    function loadProfile() {
+      document.getElementById('profName').value = userProfile.name || '';
+      document.getElementById('profPhone').value = userProfile.phone || '';
+      document.getElementById('profGov').value = userProfile.gov || 'الديوانية';
+      document.getElementById('profRole').value = userProfile.role || 'مستخدم';
+      document.getElementById('profCustomRole').value = userProfile.customRole || '';
+      toggleCustomRole();
+
+      const displayRole = userProfile.role === 'أخرى' && userProfile.customRole ? userProfile.customRole : (userProfile.role || 'مستخدم');
+      const gov = userProfile.gov || 'الديوانية';
+      document.getElementById('profileDisplayName').textContent = userProfile.name || 'مستخدم عيادتي';
+      document.getElementById('profileDisplaySub').textContent = userProfile.phone ? userProfile.phone : 'قم بتحديث بياناتك الشخصية';
+      const rolePill = document.getElementById('profileRolePill');
+      const govPill = document.getElementById('profileGovPill');
+      if (rolePill) rolePill.textContent = `💼 ${displayRole}`;
+      if (govPill) govPill.textContent = `📍 ${gov}`;
+      renderProfilePhoto();
+    }
+
+    function saveProfile() {
+      userProfile = {
+        ...userProfile,
+        name: document.getElementById('profName').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        gov: document.getElementById('profGov').value,
+        role: document.getElementById('profRole').value,
+        customRole: document.getElementById('profCustomRole').value.trim()
+      };
+      localStorage.setItem('eyadati_profile', JSON.stringify(userProfile));
+      EyadatiDB.set('profile', userProfile);
+      loadProfile();
+      showToast('تم حفظ الملف الشخصي بنجاح');
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      if (viewId === 'doctors') renderDoctors();
+      if (viewId === 'hospitals') renderHospitals();
+      if (viewId === 'pharmacies') renderPharmacies();
+      if (viewId === 'ads') renderAds();
+      if (viewId === 'offers') renderOffers();
+      if (viewId === 'profile') loadProfile();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAds() {
+      const container = document.getElementById('adsFeed');
+      if (!ads.length) {
+        container.innerHTML = '<div class="info-card"><p>لا توجد إعلانات متاحة حالياً.</p></div>';
+        return;
+      }
+
+      container.innerHTML = ads.map(a => `
+        <article class="fb-post">
+          <div class="fb-post-header">
+            <div class="fb-post-author">
+              <div class="fb-avatar">📣</div>
+              <div>
+                <div class="fb-author-name">إعلان • ${a.gov}</div>
+                <div class="fb-meta">${a.time || ''}</div>
+              </div>
+            </div>
+            <span class="fb-badge">إعلان</span>
+          </div>
+          <div class="fb-post-body">
+            <div class="fb-post-title">${a.title}</div>
+            <div class="fb-post-text">${a.details}</div>
+          </div>
+          ${a.image ? `<img class="fb-post-image" src="${a.image}" alt="${a.title}" />` : ''}
+          ${a.wa ? `
+          <div class="fb-post-footer">
+            <a class="fb-action-btn fb-wa-btn" href="${buildWaUrl(a.wa)}" target="_blank" rel="noopener">تواصل واتساب</a>
+          </div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderOffers() {
+      const container = document.getElementById('offersFeed');
+      if (!offers.length) {
+        container.innerHTML = '<div class="info-card"><p>لا توجد عروض متاحة حالياً.</p></div>';
+        return;
+      }
+
+      container.innerHTML = offers.map(o => `
+        <article class="fb-post">
+          <div class="fb-post-header">
+            <div class="fb-post-author">
+              <div class="fb-avatar" style="background:#ffedd5; color:#c2410c;">🏷️</div>
+              <div>
+                <div class="fb-author-name">عرض خاص • ${o.gov}</div>
+                <div class="fb-meta">${o.time || ''}</div>
+              </div>
+            </div>
+            <span class="fb-badge offer">عرض</span>
+          </div>
+          <div class="fb-post-body">
+            <div class="fb-post-title">${o.title}</div>
+            <div class="fb-post-text">${o.details}</div>
+          </div>
+          ${o.wa ? `
+          <div class="fb-post-footer">
+            <a class="fb-action-btn fb-wa-btn" href="${buildWaUrl(o.wa)}" target="_blank" rel="noopener">تواصل واتساب</a>
+          </div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function renderGovernorates() {
+      const grid = document.getElementById('govGrid');
+      grid.innerHTML = governorates.map(gov => `
+        <button class="gov-btn ${selectedGov === gov ? 'selected' : ''}" onclick="selectGov('${gov}')">
+          ${gov}
+        </button>
+      `).join('');
+    }
+
+    function selectGov(gov) {
+      selectedGov = gov;
+      document.getElementById('doctorsTitle').textContent = 'أطباء محافظة ' + gov;
+      renderGovernorates();
+      switchView('doctors');
+    }
+
+    function renderDoctors() {
+      const q = (document.getElementById('docSearch').value || '').trim();
+      const list = document.getElementById('doctorsList');
+      const filtered = doctors.filter(d => {
+        const matchGov = !selectedGov || d.gov === selectedGov;
+        const matchQ = !q || d.name.includes(q) || d.spec.includes(q) || (d.address && d.address.includes(q));
+        return matchGov && matchQ;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="info-card"><p>لا يوجد أطباء مطابقين حالياً، يمكنك اختيار محافظة أخرى أو تعديل البحث.</p></div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(d => `
+        <div class="doctor-card">
+          <div class="doc-header">
+            ${d.photo
+              ? `<img class="doc-photo" src="${d.photo}" alt="${d.name}" onerror="this.style.display='none'" />`
+              : `<div class="doc-avatar">${d.name.slice(0, 2)}</div>`}
+            <div>
+              <div class="doc-name">${d.name}</div>
+              <div class="doc-meta">${d.spec} • ${d.gov} • ${d.hours}</div>
+              ${d.address ? `<div class="doc-meta">📍 ${d.address}</div>` : ''}
+            </div>
+          </div>
+          <div class="doc-actions">
+            <a class="btn-call" href="tel:${d.phone}">اتصال مباشر</a>
+            <a class="btn-wa" href="${buildWaUrl(d.phone)}" target="_blank">واتساب</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHospitals() {
+      const q = (document.getElementById('hospitalSearch').value || '').trim();
+      const list = document.getElementById('hospitalsList');
+      const filtered = hospitals.filter(h => !q || h.name.includes(q) || h.gov.includes(q) || h.address.includes(q));
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="info-card"><p>لا توجد مستشفيات مطابقة للبحث حالياً.</p></div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(h => `
+        <div class="place-card">
+          <div class="doc-header">
+            <div class="doc-avatar">🏥</div>
+            <div>
+              <div class="doc-name">${h.name}</div>
+              <div class="doc-meta">${h.gov}</div>
+            </div>
+          </div>
+          <div class="place-address">📍 ${h.address}</div>
+          <button class="btn-waze" onclick="openLocationChooser('${h.name.replace(/'/g, "\\'")}', '${h.location}', '${h.address.replace(/'/g, "\\'")}')">الموقع</button>
+        </div>
+      `).join('');
+    }
+
+    function renderPharmacies() {
+      const q = (document.getElementById('pharmacySearch').value || '').trim();
+      const list = document.getElementById('pharmaciesList');
+      const filtered = pharmacies.filter(p => !q || p.name.includes(q) || p.gov.includes(q) || p.address.includes(q));
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="info-card"><p>لا توجد صيدليات مطابقة للبحث حالياً.</p></div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => `
+        <div class="place-card">
+          <div class="doc-header">
+            <div class="doc-avatar">💊</div>
+            <div>
+              <div class="doc-name">${p.name}</div>
+              <div class="doc-meta">${p.gov}</div>
+            </div>
+          </div>
+          <div class="place-address">📍 ${p.address}</div>
+          <button class="btn-waze" onclick="openLocationChooser('${p.name.replace(/'/g, "\\'")}', '${p.location}', '${p.address.replace(/'/g, "\\'")}')">الموقع</button>
+        </div>
+      `).join('');
+    }
+
+
+    const CONTACT_CONFIG = {
+      companyPhone: '07800000000',
+      whatsapp: '9647800000000',
+      facebook: 'https://facebook.com',
+      instagram: 'https://instagram.com',
+      telegram: 'https://t.me'
+    };
+
+    const SOCIAL_PLATFORMS = [
+      { name: 'فيسبوك', handle: 'Facebook', icon: '📘', color: '#1877f2', key: 'facebook' },
+      { name: 'انستغرام', handle: 'Instagram', icon: '📸', color: '#dd2a7b', key: 'instagram' },
+      { name: 'تليكرام', handle: 'Telegram', icon: '✈️', color: '#0088cc', key: 'telegram' }
+    ];
+
+    function renderPlatforms() {
+      const list = document.getElementById('platformsList');
+      if (!list) return;
+      list.innerHTML = SOCIAL_PLATFORMS.map(p => {
+        const url = CONTACT_CONFIG[p.key] || '#';
+        return `
+          <div class="platform-card">
+            <div class="doc-header">
+              <div class="doc-avatar">${p.icon}</div>
+              <div>
+                <div class="doc-name">${p.name}</div>
+                <div class="doc-meta">${p.handle}</div>
+              </div>
+            </div>
+            <a class="platform-btn" style="background:${p.color};" href="${url}" target="_blank" rel="noopener">متابعة</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applyContactConfig() {
+      const callEl = document.getElementById('companyCallBtn');
+      const homeCallEl = document.getElementById('homeContactCallBtn');
+      if (homeCallEl) homeCallEl.href = `tel:${CONTACT_CONFIG.companyPhone}`;
+      if (callEl) { callEl.href = `tel:${CONTACT_CONFIG.companyPhone}`; callEl.textContent = `📞 ${CONTACT_CONFIG.companyPhone}`; }
+      renderPlatforms();
+    }
+
+    function openLocationChooser(placeName, location, fallbackAddress) {
+      const raw = (location || '').trim();
+      const isCoords = /^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(raw);
+      const query = isCoords ? raw.replace(/\s+/g, '') : (raw || fallbackAddress || '');
+
+      const wazeUrl = isCoords
+        ? `https://waze.com/ul?ll=${encodeURIComponent(query)}&navigate=yes`
+        : `https://waze.com/ul?q=${encodeURIComponent(query)}&navigate=yes`;
+      const googleUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+      document.getElementById('locModalTitle').textContent = placeName || 'الموقع';
+      document.getElementById('locModalSub').textContent = fallbackAddress || 'اختر البرنامج المناسب لفتح الموقع';
+      document.getElementById('locChooserList').innerHTML = `
+        <a class="chooser-btn" href="${wazeUrl}" target="_blank" rel="noopener">
+          <span>Waze (ويز)</span>
+          <span>فتح ↗</span>
+        </a>
+        <a class="chooser-btn" href="${googleUrl}" target="_blank" rel="noopener">
+          <span>خرائط Google</span>
+          <span>فتح ↗</span>
+        </a>
+      `;
+      document.getElementById('locationModal').classList.add('open');
+    }
+
+    function closeLocationModal() {
+      document.getElementById('locationModal').classList.remove('open');
+    }
+
+    function openSocialModal() {
+      document.getElementById('socialModal').classList.add('open');
+    }
+
+    function closeSocialModal() {
+      document.getElementById('socialModal').classList.remove('open');
+    }
+
+
+    let userCoords = null;
+    let nearestFilter = 'all';
+
+    function parseLatLng(loc) {
+      const m = (loc || '').trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (!m) return null;
+      return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
+    }
+
+    function calcDistanceKm(a, b) {
+      const R = 6371;
+      const dLat = (b.lat - a.lat) * Math.PI / 180;
+      const dLng = (b.lng - a.lng) * Math.PI / 180;
+      const s1 = Math.sin(dLat / 2) ** 2 +
+        Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) *
+        Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(s1), Math.sqrt(1 - s1));
+    }
+
+    function setNearestFilter(type) {
+      nearestFilter = type;
+      document.getElementById('filterAll').classList.toggle('active', type === 'all');
+      document.getElementById('filterHospital').classList.toggle('active', type === 'hospital');
+      document.getElementById('filterPharmacy').classList.toggle('active', type === 'pharmacy');
+      renderNearestPlaces();
+    }
+
+    function openNearestView() {
+      switchView('nearest');
+      locateNearest(false);
+    }
+
+    function locateNearest(forceRefresh) {
+      const statusEl = document.getElementById('nearestStatus');
+      if (!navigator.geolocation) {
+        statusEl.innerHTML = '<p>الجهاز لا يدعم تحديد الموقع الجغرافي.</p>';
+        return;
+      }
+      if (userCoords && !forceRefresh) {
+        renderNearestPlaces();
+        return;
+      }
+      statusEl.innerHTML = '<p>جاري تحديد موقعك الحالي...</p>';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          statusEl.innerHTML = `<p>تم تحديد موقعك (${userCoords.lat.toFixed(4)}, ${userCoords.lng.toFixed(4)}) — مرتبة من الأقرب إلى الأبعد.</p>`;
+          renderNearestPlaces();
+        },
+        err => {
+          const msg = err.code === 1
+            ? 'تم رفض صلاحية الموقع. فعّل صلاحية الموقع (Location) للتطبيق من إعدادات الجهاز.'
+            : 'تعذر تحديد الموقع حالياً، تأكد من تفعيل GPS وحاول مرة أخرى.';
+          statusEl.innerHTML = `<p>${msg}</p>`;
+          renderNearestPlaces(true);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    function renderNearestPlaces(noCoords = false) {
+      const list = document.getElementById('nearestList');
+      const combined = [
+        ...hospitals.map(h => ({ ...h, kind: 'hospital', kindLabel: 'مستشفى', icon: '🏥' })),
+        ...pharmacies.map(p => ({ ...p, kind: 'pharmacy', kindLabel: 'صيدلية', icon: '💊' }))
+      ].filter(item => nearestFilter === 'all' || item.kind === nearestFilter);
+
+      const withDist = combined.map(item => {
+        const coords = parseLatLng(item.location);
+        const dist = (userCoords && coords) ? calcDistanceKm(userCoords, coords) : null;
+        return { ...item, dist };
+      });
+
+      if (userCoords) {
+        withDist.sort((a, b) => {
+          if (a.dist === null && b.dist === null) return 0;
+          if (a.dist === null) return 1;
+          if (b.dist === null) return -1;
+          return a.dist - b.dist;
+        });
+      }
+
+      if (!withDist.length) {
+        list.innerHTML = '<div class="info-card"><p>لا توجد مستشفيات أو صيدليات بإحداثيات موقع مسجلة.</p></div>';
+        return;
+      }
+
+      list.innerHTML = withDist.map((item, idx) => {
+        const distText = item.dist !== null
+          ? (item.dist < 1 ? `${Math.round(item.dist * 1000)} متر` : `${item.dist.toFixed(1)} كم`)
+          : (noCoords ? 'الموقع غير مفعّل' : 'بدون إحداثيات');
+        const topTag = (userCoords && idx === 0 && item.dist !== null) ? ' • الأقرب إليك' : '';
+        return `
+          <div class="place-card">
+            <div class="doc-header">
+              <div class="doc-avatar">${item.icon}</div>
+              <div>
+                <div class="doc-name">${item.name}</div>
+                <div class="doc-meta">${item.kindLabel} • ${item.gov}</div>
+                <span class="dist-badge">📍 ${distText}${topTag}</span>
+              </div>
+            </div>
+            <div class="place-address">📍 ${item.address}</div>
+            <button class="btn-waze" onclick="openLocationChooser('${item.name.replace(/'/g, "\'")}', '${item.location}', '${item.address.replace(/'/g, "\'")}')">الموقع</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+
+    // ===== Offline Cache Engine (IndexedDB + localStorage fallback) =====
+    const EyadatiDB = {
+      name: 'eyadati_offline_db',
+      version: 1,
+      store: 'collections',
+      _db: null,
+      open() {
+        if (this._db) return Promise.resolve(this._db);
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+          const req = indexedDB.open(this.name, this.version);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(this.store)) {
+              db.createObjectStore(this.store);
+            }
+          };
+          req.onsuccess = () => { this._db = req.result; resolve(this._db); };
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async set(key, value) {
+        try {
+          const db = await this.open();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(this.store, 'readwrite');
+            tx.objectStore(this.store).put(value, key);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch (e) {
+          // Fallback to localStorage if IndexedDB is blocked
+        }
+        try { localStorage.setItem('eyadati_' + key, JSON.stringify(value)); } catch (e) {}
+      },
+      async get(key) {
+        try {
+          const db = await this.open();
+          const val = await new Promise((res, rej) => {
+            const tx = db.transaction(this.store, 'readonly');
+            const req = tx.objectStore(this.store).get(key);
+            req.onsuccess = () => res(req.result);
+            req.onerror = () => rej(req.error);
+          });
+          if (val !== undefined && val !== null) return val;
+        } catch (e) {}
+        try {
+          const raw = localStorage.getItem('eyadati_' + key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+    };
+
+    const APP_BUILD_VERSION = 'v5.9.5';
+    let currentDataVersion = '1';
+    let lastSyncTime = '';
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    function updateAboutVersionUI() {
+      const verEl = document.getElementById('aboutVersionNumber');
+      const syncVerEl = document.getElementById('syncVersionBadge');
+      const lastSyncEl = document.getElementById('aboutLastSync');
+      const statusEl = document.getElementById('aboutUpdateStatus');
+      const displayVer = `${APP_BUILD_VERSION} (تحديث #${currentDataVersion})`;
+      if (verEl) verEl.textContent = displayVer;
+      if (syncVerEl) syncVerEl.textContent = APP_BUILD_VERSION;
+      if (lastSyncEl) {
+        if (lastSyncTime) {
+          const d = new Date(lastSyncTime);
+          const formatted = isNaN(d.getTime()) ? lastSyncTime : d.toLocaleString('ar-IQ', { hour12: true });
+          lastSyncEl.textContent = `آخر مزامنة: ${formatted}`;
+        } else {
+          lastSyncEl.textContent = 'آخر مزامنة: بيانات الهاتف المحلية';
+        }
+      }
+      if (statusEl) statusEl.textContent = 'محدّث';
+    }
+
+    function setSyncProgress(pct, title, sub, stageLabel) {
+      const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+      const fill = document.getElementById('syncFill');
+      const percentEl = document.getElementById('syncPercent');
+      const stageEl = document.getElementById('syncStageLabel');
+      const t = document.getElementById('syncTitle');
+      const s = document.getElementById('syncSub');
+      if (fill) fill.style.width = safePct + '%';
+      if (percentEl) percentEl.textContent = safePct + '%';
+      if (stageLabel && stageEl) stageEl.textContent = stageLabel;
+      if (title && t) t.textContent = title;
+      if (sub && s) s.textContent = sub;
+    }
+
+    async function saveAllDataToDevice() {
+      lastSyncTime = new Date().toISOString();
+      await EyadatiDB.set('doctors', doctors);
+      await EyadatiDB.set('hospitals', hospitals);
+      await EyadatiDB.set('pharmacies', pharmacies);
+      await EyadatiDB.set('ads', ads);
+      await EyadatiDB.set('offers', offers);
+      await EyadatiDB.set('contact', CONTACT_CONFIG);
+      await EyadatiDB.set('profile', userProfile);
+      await EyadatiDB.set('banned_phones', bannedPhones);
+      await EyadatiDB.set('direct_messages', directMessages);
+      await EyadatiDB.set('data_version', String(currentDataVersion));
+      await EyadatiDB.set('last_sync', lastSyncTime);
+      updateAboutVersionUI();
+    }
+
+    async function bootstrapOfflineCache() {
+      const overlay = document.getElementById('syncOverlay');
+      if (overlay) overlay.classList.add('show');
+
+      setSyncProgress(12, 'جاري تشغيل عيادتي...', 'تهيئة قاعدة البيانات المحلية', 'تهيئة الذاكرة...');
+      await sleep(220);
+
+      const [cVer, cLastSync, cDocs, cHosp, cPharm, cAds, cOffers, cContact, cProfile, cBanned, cMsgs] = await Promise.all([
+        EyadatiDB.get('data_version'),
+        EyadatiDB.get('last_sync'),
+        EyadatiDB.get('doctors'),
+        EyadatiDB.get('hospitals'),
+        EyadatiDB.get('pharmacies'),
+        EyadatiDB.get('ads'),
+        EyadatiDB.get('offers'),
+        EyadatiDB.get('contact'),
+        EyadatiDB.get('profile'),
+        EyadatiDB.get('banned_phones'),
+        EyadatiDB.get('direct_messages')
+      ]);
+
+      setSyncProgress(42, 'جاري تحميل الملفات...', 'قراءة دليل الأطباء والمستشفيات', 'تحميل الدليل...');
+      if (cVer !== null && cVer !== undefined) currentDataVersion = String(cVer);
+      if (cLastSync) lastSyncTime = cLastSync;
+      if (Array.isArray(cDocs)) doctors = cDocs;
+      if (Array.isArray(cHosp)) hospitals = cHosp;
+      await sleep(220);
+
+      setSyncProgress(72, 'جاري تحميل الملفات...', 'تجهيز الصيدليات والإعلانات والعروض', 'تحميل الوسائط...');
+      if (Array.isArray(cPharm)) pharmacies = cPharm;
+      if (Array.isArray(cAds)) ads = cAds;
+      if (Array.isArray(cOffers)) offers = cOffers;
+      if (cContact && typeof cContact === 'object') Object.assign(CONTACT_CONFIG, cContact);
+      if (cProfile && typeof cProfile === 'object') userProfile = { ...userProfile, ...cProfile };
+      if (Array.isArray(cBanned)) bannedPhones = cBanned;
+      if (Array.isArray(cMsgs)) directMessages = cMsgs;
+      await sleep(220);
+
+      if (!cVer) {
+        setSyncProgress(88, 'جاري حفظ الملفات...', 'حفظ النسخة الأولى على ذاكرة الهاتف', 'حفظ محلي...');
+        await saveAllDataToDevice();
+      } else {
+        updateAboutVersionUI();
+      }
+
+      setSyncProgress(100, 'التطبيق جاهز', 'تم تحميل الملفات بنجاح، مرحباً بك في عيادتي', 'اكتمل التحميل');
+      await sleep(420);
+      if (overlay) overlay.classList.remove('show');
+    }
+
+    // دالة جاهزة للربط مع لوحة الإدارة / Firebase لتحديث أي قسم وحفظه تلقائياً على الهاتف
+    let bannedPhones = JSON.parse(localStorage.getItem('eyadati_banned_phones') || '[]');
+    let directMessages = JSON.parse(localStorage.getItem('eyadati_direct_messages') || '[]');
+
+    function checkCustomerBan() {
+      const phone = (userProfile && userProfile.phone) ? userProfile.phone.trim() : '';
+      const isBanned = phone && Array.isArray(bannedPhones) && bannedPhones.includes(phone);
+      let el = document.getElementById('eyadatiBanOverlay');
+      if (isBanned) {
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'eyadatiBanOverlay';
+          el.style.cssText = 'position:fixed;inset:0;background:#fef2f2;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;';
+          el.innerHTML = '<h2 style="color:#dc2626;margin-bottom:8px;font-family:Cairo,sans-serif;">تم حظر الحساب</h2><p style="color:#334155;font-size:14px;font-family:Cairo,sans-serif;">نعتذر، تم تقييد هذا الرقم من استخدام تطبيق عيادتي. للاستفسار تواصل مع الإدارة.</p>';
+          document.body.appendChild(el);
+        }
+        el.style.display = 'flex';
+      } else if (el) {
+        el.style.display = 'none';
+      }
+    }
+
+    function renderDirectNotifications() {
+      const container = document.getElementById('view-notifications');
+      if (!container) return;
+      const phone = (userProfile && userProfile.phone) ? userProfile.phone.trim() : '';
+      const myMsgs = (directMessages || []).filter(m => !m.toPhone || (phone && m.toPhone === phone));
+      if (!myMsgs.length) return;
+      const header = container.querySelector('.section-header');
+      const itemsHtml = myMsgs.map(m => `
+        <div class="notif-item">
+          <div class="notif-title">${m.text || m.title || 'رسالة من الإدارة'}</div>
+          <div class="notif-time">${m.time || 'الآن'}</div>
+        </div>
+      `).join('');
+      if (header) {
+        container.innerHTML = header.outerHTML + itemsHtml;
+      }
+    }
+
+    window.applyEyadatiUpdate = async function(payload = {}) {
+      const incomingVersion = payload.version || payload.dataVersion || payload.updateVersion || null;
+      const isNewVersion = incomingVersion && String(incomingVersion) !== String(currentDataVersion);
+      const overlay = document.getElementById('syncOverlay');
+
+      if (isNewVersion && overlay) {
+        overlay.classList.add('show');
+        setSyncProgress(25, 'وصل تحديث جديد من الإدارة', `جاري تنزيل الإصدار #${incomingVersion}...`, 'استلام التحديث...');
+      }
+
+      if (Array.isArray(payload.doctors)) doctors = payload.doctors;
+      if (Array.isArray(payload.hospitals)) hospitals = payload.hospitals;
+      if (Array.isArray(payload.pharmacies)) pharmacies = payload.pharmacies;
+      if (Array.isArray(payload.ads)) ads = payload.ads;
+      if (Array.isArray(payload.offers)) offers = payload.offers;
+      if (Array.isArray(payload.bannedPhones)) {
+        bannedPhones = payload.bannedPhones;
+        try { localStorage.setItem('eyadati_banned_phones', JSON.stringify(bannedPhones)); } catch (e) {}
+      }
+      if (Array.isArray(payload.directMessages)) {
+        directMessages = payload.directMessages;
+        try { localStorage.setItem('eyadati_direct_messages', JSON.stringify(directMessages)); } catch (e) {}
+      }
+      if (payload.contact && typeof payload.contact === 'object') Object.assign(CONTACT_CONFIG, payload.contact);
+      if (incomingVersion) currentDataVersion = String(incomingVersion);
+
+      if (isNewVersion) {
+        setSyncProgress(70, 'جاري حفظ التحديث...', 'تحديث ملفات الدليل على ذاكرة الهاتف', 'تثبيت البيانات...');
+        await sleep(250);
+      }
+
+      await saveAllDataToDevice();
+      checkCustomerBan();
+      renderDirectNotifications();
+      applyContactConfig();
+      renderDoctors();
+      renderHospitals();
+      renderPharmacies();
+      renderAds();
+      renderOffers();
+      if (document.getElementById('view-nearest').classList.contains('active')) renderNearestPlaces();
+
+      if (isNewVersion && overlay) {
+        setSyncProgress(100, 'تم التحديث بنجاح', `أنت الآن على التحديث #${currentDataVersion}`, 'اكتمل التحديث');
+        await sleep(450);
+        overlay.classList.remove('show');
+      }
+
+      showToast(`تم تحديث وحفظ البيانات (تحديث #${currentDataVersion})`);
+    };
+
+    function autoRequestLocationOnLaunch() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (document.getElementById('view-nearest')?.classList.contains('active')) {
+            renderNearestPlaces();
+          }
+        },
+        () => {
+          // المستخدم رفض أو الـ GPS مغلق - يمكنه تفعيله لاحقاً من زر الأقرب إليك
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
+    }
+
+    bootstrapOfflineCache().then(() => {
+      applyContactConfig();
+      populateGovSelects();
+      loadProfile();
+      renderGovernorates();
+      renderDoctors();
+      renderHospitals();
+      renderPharmacies();
+      renderAds();
+      renderOffers();
+      // طلب صلاحية موقع الهاتف تلقائياً أول ما يفتح التطبيق
+      setTimeout(autoRequestLocationOnLaunch, 600);
+    });
+    /* old-init-removed:
+    populateGovSelects();
+    loadProfile();
+    renderGovernorates();
+    renderDoctors();
+    renderHospitals();
+    renderPharmacies();
+    renderAds();
+    renderOffers();
+    */
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics.js";
+    import { getFirestore, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDeKjO9pTO-n5koFydLp9ZcxPZ8fkA0z9k",
+      authDomain: "al-zaeem-tv.firebaseapp.com",
+      projectId: "al-zaeem-tv",
+      storageBucket: "al-zaeem-tv.firebasestorage.app",
+      messagingSenderId: "582800068324",
+      appId: "1:582800068324:web:a6327ff94a1aa3127f66f1",
+      measurementId: "G-R2WGGFJZ0P"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+    const db = getFirestore(app);
+    const stateRef = doc(db, "eyadati_admin", "main_state");
+
+    if ('BroadcastChannel' in window) {
+      const bc = new BroadcastChannel('eyadati_bridge_channel');
+      bc.onmessage = (ev) => {
+        if (ev.data && ev.data.type === 'EYADATI_UPDATE' && ev.data.payload) {
+          if (typeof window.applyEyadatiUpdate === 'function') {
+            window.applyEyadatiUpdate(ev.data.payload);
+          }
+        }
+      };
+    }
+
+    // Auto-pull immediately on app open (without waiting for manual action)
+    (async () => {
+      try {
+        const snap = await getDoc(stateRef);
+        if (snap.exists() && typeof window.applyEyadatiUpdate === 'function') {
+          await window.applyEyadatiUpdate(snap.data());
+        }
+      } catch (err) {
+        console.error("Initial auto-update error:", err);
+      }
+    })();
+
+    // Silent manual/background resync helper
+    window.silentSyncNow = async function() {
+      try {
+        const btn = document.getElementById('silentSyncBtn');
+        if (btn) btn.textContent = 'جاري الفحص...';
+        const snap = await getDoc(stateRef);
+        if (snap.exists() && typeof window.applyEyadatiUpdate === 'function') {
+          await window.applyEyadatiUpdate(snap.data());
+        } else if (typeof showToast === 'function') {
+          showToast('لا توجد تحديثات جديدة');
+        }
+      } catch (err) {
+        console.error("Silent sync error:", err);
+        if (typeof showToast === 'function') showToast('تعذر المزامنة حالياً');
+      } finally {
+        const btn = document.getElementById('silentSyncBtn');
+        if (btn) btn.textContent = 'مزامنة الآن';
+      }
+    };
+
+    // Real-time listener: any update from Admin is applied automatically
+    onSnapshot(stateRef, (snap) => {
+      if (!snap.exists()) return;
+      if (typeof window.applyEyadatiUpdate === 'function') {
+        window.applyEyadatiUpdate(snap.data());
+      }
+    }, (err) => {
+      console.error("Firebase sync error:", err);
+      if (typeof showToast === 'function') {
+        showToast('تعذر الاتصال بـ Firebase: ' + (err.code || err.message || err));
+      }
+    });
+  </script>
+</body>
+</html>
