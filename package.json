@@ -1,0 +1,16 @@
+{
+  "name": "eyadati-app",
+  "version": "5.9.9",
+  "description": "تطبيق عيادتي - دليلك الطبي والخدمي",
+  "main": "index.js",
+  "scripts": {
+    "cap:init": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
